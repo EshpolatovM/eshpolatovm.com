@@ -48,7 +48,7 @@ code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-si
 :not(pre) > code { padding: 0.1em 0.3em; background: rgb(128 128 128 / 0.12); border-radius: 3px; }
 pre { margin: 0.75rem 0; padding: 0.75rem 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; background: rgb(128 128 128 / 0.1); border-radius: 4px; }
 pre code { font-size: inherit; }
-/* syntax colors: pygments classes, see .claude/lab-notes.md */
+/* syntax colors: pygments classes */
 pre .k, pre .kd, pre .kr, pre .kt, pre .kc, pre .cp, pre .na { color: #cf222e; }
 pre .nf, pre .nl { color: #8250df; }
 pre .s, pre .s1, pre .s2, pre .sc, pre .se, pre .cpf { color: #0a3069; }
