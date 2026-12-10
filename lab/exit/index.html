@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<title>Smallest program without libc — Miraziz Eshpolatov</title>
+<meta name="description" content="I wrote the smallest C program that runs without libc. It has its own _start and calls the exit syscall directly with inline assembly.">
+<meta name="author" content="Miraziz Eshpolatov">
+<link rel="canonical" href="https://eshpolatovm.com/lab/exit/">
+<link rel="alternate" hreflang="en" href="https://eshpolatovm.com/lab/exit/">
+<link rel="alternate" hreflang="uz" href="https://eshpolatovm.com/uz/lab/exit/">
+<link rel="alternate" hreflang="x-default" href="https://eshpolatovm.com/lab/exit/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css?v=5">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://eshpolatovm.com/lab/exit/">
+<meta property="og:site_name" content="Miraziz Eshpolatov">
+<meta property="og:title" content="Smallest program without libc">
+<meta property="og:description" content="I wrote the smallest C program that runs without libc. It has its own _start and calls the exit syscall directly with inline assembly.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="uz_UZ">
+<meta property="og:image" content="https://eshpolatovm.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Smallest program without libc",
+  "description": "I wrote the smallest C program that runs without libc. It has its own _start and calls the exit syscall directly with inline assembly.",
+  "datePublished": "2026-12-07",
+  "inLanguage": "en",
+  "url": "https://eshpolatovm.com/lab/exit/",
+  "image": "https://eshpolatovm.com/og-image.png",
+  "author": {
+    "@type": "Person",
+    "@id": "https://eshpolatovm.com/#person",
+    "name": "Miraziz Eshpolatov",
+    "url": "https://eshpolatovm.com/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header>
+<nav><a href="../../">Miraziz Eshpolatov</a> · EN / <a href="../../uz/lab/exit/" hreflang="uz" lang="uz">UZ</a></nav>
+</header>
+
+<main>
+<article>
+<h1>Smallest program without libc</h1>
+<p class="meta"><time datetime="2026-12-07">2026-12-07</time></p>
+
+<h2>What I did</h2>
+<p>I wrote the smallest C program that runs without libc. It has its own <code>_start</code> and calls the <code>exit</code> syscall directly with inline assembly.</p>
+
+<pre><code><span class="k">static</span> <span class="kt">long</span> <span class="nf">syscall1</span>(<span class="kt">long</span> n, <span class="kt">long</span> a1)
+{
+    <span class="kt">long</span> ret;
+    __asm__ <span class="k">volatile</span> (<span class="s">"syscall"</span>
+        : <span class="s">"=a"</span>(ret)
+        : <span class="s">"a"</span>(n), <span class="s">"D"</span>(a1)
+        : <span class="s">"rcx"</span>, <span class="s">"r11"</span>, <span class="s">"memory"</span>);
+    <span class="k">return</span> ret;
+}
+
+<span class="k">static</span> <span class="kt">void</span> <span class="nf">sys_exit</span>(<span class="kt">long</span> code)
+{
+    syscall1(<span class="mi">60</span>, code);
+}
+
+<span class="kt">void</span> <span class="nf">_start</span>(<span class="kt">void</span>)
+{
+    sys_exit(<span class="mi">42</span>);
+}</code></pre>
+
+<h2>Where I got stuck</h2>
+<ul>
+<li>Why is it called <code>syscall1</code>? In other code I saw <code>syscall3</code>.</li>
+<li><code>__asm__ volatile</code>.</li>
+<li>Why <code>sys_exit(256)</code> or <code>sys_exit(300)</code> does not give back the same number.</li>
+</ul>
+
+<h2>What I understood</h2>
+<ul>
+<li><code>syscall1</code> is just a name. The number shows how many arguments it takes: <code>syscall1</code> takes one, <code>syscall3</code> takes three. The kernel never knows letters, it only works with numbers.</li>
+<li><code>volatile</code> means the compiler will not remove or change this asm.</li>
+<li>The exit code can hold at most 255. If the number is bigger, it wraps around and starts again.</li>
+</ul>
+
+<h2>Advice</h2>
+<p>When you write code, don't try to know everything. Just know the basics.</p>
+</article>
+</main>
+
+</body>
+</html>

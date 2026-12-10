@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<title>Printing text without libc — Miraziz Eshpolatov</title>
+<meta name="description" content="I printed text to the screen without libc, using the write syscall through inline assembly.">
+<meta name="author" content="Miraziz Eshpolatov">
+<link rel="canonical" href="https://eshpolatovm.com/lab/write/">
+<link rel="alternate" hreflang="en" href="https://eshpolatovm.com/lab/write/">
+<link rel="alternate" hreflang="uz" href="https://eshpolatovm.com/uz/lab/write/">
+<link rel="alternate" hreflang="x-default" href="https://eshpolatovm.com/lab/write/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css?v=5">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://eshpolatovm.com/lab/write/">
+<meta property="og:site_name" content="Miraziz Eshpolatov">
+<meta property="og:title" content="Printing text without libc">
+<meta property="og:description" content="I printed text to the screen without libc, using the write syscall through inline assembly.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="uz_UZ">
+<meta property="og:image" content="https://eshpolatovm.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-10">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Printing text without libc",
+  "description": "I printed text to the screen without libc, using the write syscall through inline assembly.",
+  "datePublished": "2026-12-10",
+  "inLanguage": "en",
+  "url": "https://eshpolatovm.com/lab/write/",
+  "image": "https://eshpolatovm.com/og-image.png",
+  "author": {
+    "@type": "Person",
+    "@id": "https://eshpolatovm.com/#person",
+    "name": "Miraziz Eshpolatov",
+    "url": "https://eshpolatovm.com/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header>
+<nav><a href="../../">Miraziz Eshpolatov</a> · EN / <a href="../../uz/lab/write/" hreflang="uz" lang="uz">UZ</a></nav>
+</header>
+
+<main>
+<article>
+<h1>Printing text without libc</h1>
+<p class="meta"><time datetime="2026-12-10">2026-12-10</time></p>
+
+<h2>What I did</h2>
+<p>I printed text to the screen without libc. I wrote <code>syscall3</code> for the <code>write</code> syscall, called it three times and passed the last result to <code>exit</code>.</p>
+
+<pre><code><span class="k">static</span> <span class="kt">long</span> <span class="nf">syscall1</span>(<span class="kt">long</span> n, <span class="kt">long</span> a1)
+{
+    <span class="kt">long</span> ret;
+    __asm__ <span class="k">volatile</span> (<span class="s">"syscall"</span>
+        : <span class="s">"=a"</span>(ret)
+        : <span class="s">"a"</span>(n), <span class="s">"D"</span>(a1)
+        : <span class="s">"rcx"</span>, <span class="s">"r11"</span>, <span class="s">"memory"</span>);
+    <span class="k">return</span> ret;
+}
+
+<span class="k">static</span> <span class="kt">long</span> <span class="nf">syscall3</span>(<span class="kt">long</span> n, <span class="kt">long</span> a1, <span class="kt">long</span> a2, <span class="kt">long</span> a3)
+{
+    <span class="kt">long</span> ret;
+    __asm__ <span class="k">volatile</span> (<span class="s">"syscall"</span>
+        : <span class="s">"=a"</span>(ret)
+        : <span class="s">"a"</span>(n), <span class="s">"D"</span>(a1), <span class="s">"S"</span>(a2), <span class="s">"d"</span>(a3)
+        : <span class="s">"rcx"</span>, <span class="s">"r11"</span>, <span class="s">"memory"</span>);
+    <span class="k">return</span> ret;
+}
+
+<span class="k">static</span> <span class="kt">long</span> <span class="nf">sys_write</span>(<span class="kt">long</span> fd, <span class="kt">char</span> *buf, <span class="kt">long</span> count)
+{
+    <span class="k">return</span> syscall3(<span class="mi">1</span>, fd, (<span class="kt">long</span>)buf, count);
+}
+
+<span class="k">static</span> <span class="kt">void</span> <span class="nf">sys_exit</span>(<span class="kt">long</span> code)
+{
+    syscall1(<span class="mi">60</span>, code);
+}
+
+<span class="kt">void</span> <span class="nf">_start</span>(<span class="kt">void</span>)
+{
+    <span class="kt">char</span> msg[] = <span class="s">"Salom, kernel!</span><span class="se">\n</span><span class="s">"</span>;      <span class="c1">// 16 bayt: 15 ta harf + &#39;\0&#39;</span>
+
+    <span class="kt">char</span> hi[<span class="mi">3</span>];
+    hi[<span class="mi">0</span>] = <span class="mi">72</span>;                           <span class="c1">// &#39;H&#39;</span>
+    hi[<span class="mi">1</span>] = <span class="sc">&#39;i&#39;</span>;                          <span class="c1">// 105</span>
+    hi[<span class="mi">2</span>] = <span class="sc">&#39;\n&#39;</span>;                         <span class="c1">// 10</span>
+
+    sys_write(<span class="mi">1</span>, msg, <span class="mi">15</span>);
+    sys_write(<span class="mi">1</span>, hi, <span class="mi">3</span>);
+    <span class="kt">long</span> n = sys_write(<span class="mi">1</span>, <span class="s">"Tamom.</span><span class="se">\n</span><span class="s">"</span>, <span class="mi">7</span>);
+
+    sys_exit(n);
+}</code></pre>
+
+<h2>Where I got stuck</h2>
+<ul>
+<li>I mixed up the arguments in the input part of <code>__asm__</code>. It was very hard to find this bug.</li>
+<li>It was hard to understand what <code>fd</code> and <code>*buf</code> are.</li>
+<li>Finding the right characters in the ASCII table was hard. I got confused.</li>
+</ul>
+
+<h2>Advice</h2>
+<p>In this topic, learn well what <code>buf</code> and <code>fd</code> are. Most of all, learn the <code>long ret;</code> and <code>__asm__ volatile (...)</code> part really well.</p>
+</article>
+</main>
+
+</body>
+</html>

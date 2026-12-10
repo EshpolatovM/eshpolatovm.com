@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://eshpolatovm.com/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://eshpolatovm.com/"/>
     <xhtml:link rel="alternate" hreflang="uz" href="https://eshpolatovm.com/uz/"/>
@@ -10,10 +10,42 @@
   </url>
   <url>
     <loc>https://eshpolatovm.com/uz/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://eshpolatovm.com/"/>
     <xhtml:link rel="alternate" hreflang="uz" href="https://eshpolatovm.com/uz/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eshpolatovm.com/"/>
+  </url>
+  <url>
+    <loc>https://eshpolatovm.com/lab/exit/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshpolatovm.com/lab/exit/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://eshpolatovm.com/uz/lab/exit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshpolatovm.com/lab/exit/"/>
+  </url>
+  <url>
+    <loc>https://eshpolatovm.com/uz/lab/exit/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshpolatovm.com/lab/exit/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://eshpolatovm.com/uz/lab/exit/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshpolatovm.com/lab/exit/"/>
+  </url>
+  <url>
+    <loc>https://eshpolatovm.com/lab/write/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshpolatovm.com/lab/write/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://eshpolatovm.com/uz/lab/write/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshpolatovm.com/lab/write/"/>
+  </url>
+  <url>
+    <loc>https://eshpolatovm.com/uz/lab/write/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eshpolatovm.com/lab/write/"/>
+    <xhtml:link rel="alternate" hreflang="uz" href="https://eshpolatovm.com/uz/lab/write/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eshpolatovm.com/lab/write/"/>
   </url>
 </urlset>

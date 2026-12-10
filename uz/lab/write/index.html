@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<title>Libc'siz ekranga matn chiqarish — Miraziz Eshpolatov</title>
+<meta name="description" content="Libc'siz ekranga matn chiqardim: write syscall'ini inline assembly orqali chaqirdim.">
+<meta name="author" content="Miraziz Eshpolatov">
+<link rel="canonical" href="https://eshpolatovm.com/uz/lab/write/">
+<link rel="alternate" hreflang="en" href="https://eshpolatovm.com/lab/write/">
+<link rel="alternate" hreflang="uz" href="https://eshpolatovm.com/uz/lab/write/">
+<link rel="alternate" hreflang="x-default" href="https://eshpolatovm.com/lab/write/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../style.css?v=5">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://eshpolatovm.com/uz/lab/write/">
+<meta property="og:site_name" content="Miraziz Eshpolatov">
+<meta property="og:title" content="Libc'siz ekranga matn chiqarish">
+<meta property="og:description" content="Libc'siz ekranga matn chiqardim: write syscall'ini inline assembly orqali chaqirdim.">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://eshpolatovm.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-10">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Libc'siz ekranga matn chiqarish",
+  "description": "Libc'siz ekranga matn chiqardim: write syscall'ini inline assembly orqali chaqirdim.",
+  "datePublished": "2026-12-10",
+  "inLanguage": "uz",
+  "url": "https://eshpolatovm.com/uz/lab/write/",
+  "image": "https://eshpolatovm.com/og-image.png",
+  "author": {
+    "@type": "Person",
+    "@id": "https://eshpolatovm.com/#person",
+    "name": "Miraziz Eshpolatov",
+    "url": "https://eshpolatovm.com/"
+  }
+}
+</script>
+</head>
+<body>
+
+<header>
+<nav><a href="../../">Miraziz Eshpolatov</a> · <a href="../../../lab/write/" hreflang="en" lang="en">EN</a> / UZ</nav>
+</header>
+
+<main>
+<article>
+<h1>Libc'siz ekranga matn chiqarish</h1>
+<p class="meta"><time datetime="2026-12-10">2026-12-10</time></p>
+
+<h2>Nima qildim</h2>
+<p>Libc'siz ekranga matn chiqardim. <code>write</code> syscall'i uchun <code>syscall3</code> ni yozdim, uni uch marta chaqirdim va oxirgi natijani <code>exit</code> ga berdim.</p>
+
+<pre><code><span class="k">static</span> <span class="kt">long</span> <span class="nf">syscall1</span>(<span class="kt">long</span> n, <span class="kt">long</span> a1)
+{
+    <span class="kt">long</span> ret;
+    __asm__ <span class="k">volatile</span> (<span class="s">"syscall"</span>
+        : <span class="s">"=a"</span>(ret)
+        : <span class="s">"a"</span>(n), <span class="s">"D"</span>(a1)
+        : <span class="s">"rcx"</span>, <span class="s">"r11"</span>, <span class="s">"memory"</span>);
+    <span class="k">return</span> ret;
+}
+
+<span class="k">static</span> <span class="kt">long</span> <span class="nf">syscall3</span>(<span class="kt">long</span> n, <span class="kt">long</span> a1, <span class="kt">long</span> a2, <span class="kt">long</span> a3)
+{
+    <span class="kt">long</span> ret;
+    __asm__ <span class="k">volatile</span> (<span class="s">"syscall"</span>
+        : <span class="s">"=a"</span>(ret)
+        : <span class="s">"a"</span>(n), <span class="s">"D"</span>(a1), <span class="s">"S"</span>(a2), <span class="s">"d"</span>(a3)
+        : <span class="s">"rcx"</span>, <span class="s">"r11"</span>, <span class="s">"memory"</span>);
+    <span class="k">return</span> ret;
+}
+
+<span class="k">static</span> <span class="kt">long</span> <span class="nf">sys_write</span>(<span class="kt">long</span> fd, <span class="kt">char</span> *buf, <span class="kt">long</span> count)
+{
+    <span class="k">return</span> syscall3(<span class="mi">1</span>, fd, (<span class="kt">long</span>)buf, count);
+}
+
+<span class="k">static</span> <span class="kt">void</span> <span class="nf">sys_exit</span>(<span class="kt">long</span> code)
+{
+    syscall1(<span class="mi">60</span>, code);
+}
+
+<span class="kt">void</span> <span class="nf">_start</span>(<span class="kt">void</span>)
+{
+    <span class="kt">char</span> msg[] = <span class="s">"Salom, kernel!</span><span class="se">\n</span><span class="s">"</span>;      <span class="c1">// 16 bayt: 15 ta harf + &#39;\0&#39;</span>
+
+    <span class="kt">char</span> hi[<span class="mi">3</span>];
+    hi[<span class="mi">0</span>] = <span class="mi">72</span>;                           <span class="c1">// &#39;H&#39;</span>
+    hi[<span class="mi">1</span>] = <span class="sc">&#39;i&#39;</span>;                          <span class="c1">// 105</span>
+    hi[<span class="mi">2</span>] = <span class="sc">&#39;\n&#39;</span>;                         <span class="c1">// 10</span>
+
+    sys_write(<span class="mi">1</span>, msg, <span class="mi">15</span>);
+    sys_write(<span class="mi">1</span>, hi, <span class="mi">3</span>);
+    <span class="kt">long</span> n = sys_write(<span class="mi">1</span>, <span class="s">"Tamom.</span><span class="se">\n</span><span class="s">"</span>, <span class="mi">7</span>);
+
+    sys_exit(n);
+}</code></pre>
+
+<h2>Qayerda qiynaldim</h2>
+<ul>
+<li><code>__asm__</code> ichidagi argumentlarni kirish joyida chalkashtirib yubordim. Bu xatoni topishga juda qiynaldim.</li>
+<li><code>fd</code> va <code>*buf</code> nimaligini bilishga qiynaldim.</li>
+<li>ASCII'dan kerakli narsalarni topish qiyin bo'ldi, chalkashib ketdim.</li>
+</ul>
+
+<h2>Maslahat</h2>
+<p>Bu mavzuda <code>buf</code> va <code>fd</code> nimaligini yaxshilab bilib oling. Asosan <code>long ret;</code> va <code>__asm__ volatile (...)</code> joyini yaxshilab, zo'r qilib bilib oling.</p>
+</article>
+</main>
+
+</body>
+</html>

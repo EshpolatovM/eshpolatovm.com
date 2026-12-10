@@ -44,3 +44,28 @@ p { margin: 0.5rem 0; }
 ul { margin: 0.5rem 0; padding-left: 1.25rem; }
 li { margin: 0.25rem 0; }
 .meta { margin-top: 0.125rem; font-size: 0.9rem; color: var(--muted); }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; }
+:not(pre) > code { padding: 0.1em 0.3em; background: rgb(128 128 128 / 0.12); border-radius: 3px; }
+pre { margin: 0.75rem 0; padding: 0.75rem 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; background: rgb(128 128 128 / 0.1); border-radius: 4px; }
+pre code { font-size: inherit; }
+/* syntax colors: pygments classes, see .claude/lab-notes.md */
+pre .k, pre .kd, pre .kr, pre .kt, pre .kc, pre .cp, pre .na { color: #cf222e; }
+pre .nf, pre .nl { color: #8250df; }
+pre .s, pre .s1, pre .s2, pre .sc, pre .se, pre .cpf { color: #0a3069; }
+pre .m, pre .mi, pre .mf, pre .mh, pre .mo, pre .mb, pre .no, pre .nb { color: #0550ae; }
+pre .nv { color: #953800; }
+pre .c, pre .c1, pre .cm, pre .cs { color: #6e7781; }
+@media (prefers-color-scheme: dark) {
+  pre .k, pre .kd, pre .kr, pre .kt, pre .kc, pre .cp, pre .na { color: #ff7b72; }
+  pre .nf, pre .nl { color: #d2a8ff; }
+  pre .s, pre .s1, pre .s2, pre .sc, pre .se, pre .cpf { color: #a5d6ff; }
+  pre .m, pre .mi, pre .mf, pre .mh, pre .mo, pre .mb, pre .no, pre .nb { color: #79c0ff; }
+  pre .nv { color: #ffa657; }
+  pre .c, pre .c1, pre .cm, pre .cs { color: #8b949e; }
+}
+/* lab notes: one line per note on the home pages, one page per note */
+.notes { list-style: none; padding: 0; }
+.notes li { display: flex; gap: 0.75rem; }
+.notes time { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+article h2 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+article details summary { cursor: pointer; color: var(--muted); }
