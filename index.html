@@ -1,141 +1,227 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
-<title>Eshpolatov Miraziz</title>
-<meta name="description" content="Developer from Uzbekistan on the low-level path: C on Linux without libc, assembly, operating systems, computer architecture, chip design, Sway and Neovim.">
-<meta name="author" content="Miraziz Eshpolatov">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<link rel="canonical" href="https://eshpolatovm.com/">
-<link rel="alternate" hreflang="en" href="https://eshpolatovm.com/">
-<link rel="alternate" hreflang="uz" href="https://eshpolatovm.com/uz/">
-<link rel="alternate" hreflang="x-default" href="https://eshpolatovm.com/">
-<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="style.css?v=5">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://eshpolatovm.com/">
-<meta property="og:site_name" content="Miraziz Eshpolatov">
-<meta property="og:title" content="Eshpolatov Miraziz">
-<meta property="og:description" content="Developer from Uzbekistan on the low-level path: C on Linux without libc, assembly, operating systems, computer architecture, chip design, Sway and Neovim.">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="uz_UZ">
-<meta property="og:image" content="https://eshpolatovm.com/og-image.png?v=2">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Miraziz Eshpolatov, developer in Tashkent">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://eshpolatovm.com/#person",
-      "name": "Miraziz Eshpolatov",
-      "alternateName": "EshpolatovM",
-      "image": "https://eshpolatovm.com/miraziz-eshpolatov.jpg",
-      "gender": "https://schema.org/Male",
-      "url": "https://eshpolatovm.com/",
-      "jobTitle": "Developer",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Tashkent",
-        "addressCountry": "UZ"
-      },
-      "knowsAbout": ["C", "Linux", "Assembly", "Operating systems", "Computer architecture", "Chip design", "Sway", "Neovim"],
-      "sameAs": [
-        "https://github.com/EshpolatovM",
-        "https://www.linkedin.com/in/miraziz-eshpolatov-076575452",
-        "https://t.me/EshpolatovM",
-        "https://www.youtube.com/@eshpolatovm"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://eshpolatovm.com/#website",
-      "url": "https://eshpolatovm.com/",
-      "name": "Miraziz Eshpolatov",
-      "inLanguage": ["en", "uz"],
-      "author": { "@id": "https://eshpolatovm.com/#person" },
-      "publisher": { "@id": "https://eshpolatovm.com/#person" }
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": "https://eshpolatovm.com/#webpage",
-      "url": "https://eshpolatovm.com/",
-      "name": "Eshpolatov Miraziz",
-      "inLanguage": "en",
-      "dateModified": "2026-12-10",
-      "isPartOf": { "@id": "https://eshpolatovm.com/#website" },
-      "mainEntity": { "@id": "https://eshpolatovm.com/#person" }
-    }
-  ]
-}
-</script>
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#121212"
+      media="(prefers-color-scheme: dark)"
+    />
+    <title>Eshpolatov Miraziz</title>
+    <meta
+      name="description"
+      content="Developer from Uzbekistan on the low-level path: C on Linux without libc, assembly, operating systems, computer architecture, chip design, NixOS, River and Neovim."
+    />
+    <meta name="author" content="Miraziz Eshpolatov" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1"
+    />
+    <link rel="canonical" href="https://eshpolatovm.com/" />
+    <link rel="alternate" hreflang="en" href="https://eshpolatovm.com/" />
+    <link rel="alternate" hreflang="uz" href="https://eshpolatovm.com/uz/" />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://eshpolatovm.com/"
+    />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="stylesheet" href="style.css?v=5" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eshpolatovm.com/" />
+    <meta property="og:site_name" content="Miraziz Eshpolatov" />
+    <meta property="og:title" content="Eshpolatov Miraziz" />
+    <meta
+      property="og:description"
+      content="Developer from Uzbekistan on the low-level path: C on Linux without libc, assembly, operating systems, computer architecture, chip design, NixOS, River and Neovim."
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="uz_UZ" />
+    <meta
+      property="og:image"
+      content="https://eshpolatovm.com/og-image.png?v=2"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Miraziz Eshpolatov, developer in Tashkent"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://eshpolatovm.com/#person",
+            "name": "Miraziz Eshpolatov",
+            "alternateName": "EshpolatovM",
+            "image": "https://eshpolatovm.com/miraziz-eshpolatov.jpg",
+            "gender": "https://schema.org/Male",
+            "url": "https://eshpolatovm.com/",
+            "jobTitle": "Developer",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Tashkent",
+              "addressCountry": "UZ"
+            },
+            "knowsAbout": [
+              "C",
+              "Linux",
+              "Assembly",
+              "Operating systems",
+              "Computer architecture",
+              "Chip design",
+              "NixOS",
+              "River",
+              "Neovim"
+            ],
+            "sameAs": [
+              "https://github.com/EshpolatovM",
+              "https://www.linkedin.com/in/miraziz-eshpolatov-076575452",
+              "https://t.me/EshpolatovM",
+              "https://www.youtube.com/@eshpolatovm"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://eshpolatovm.com/#website",
+            "url": "https://eshpolatovm.com/",
+            "name": "Miraziz Eshpolatov",
+            "inLanguage": ["en", "uz"],
+            "author": { "@id": "https://eshpolatovm.com/#person" },
+            "publisher": { "@id": "https://eshpolatovm.com/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://eshpolatovm.com/#webpage",
+            "url": "https://eshpolatovm.com/",
+            "name": "Eshpolatov Miraziz",
+            "inLanguage": "en",
+            "dateModified": "2026-12-12",
+            "isPartOf": { "@id": "https://eshpolatovm.com/#website" },
+            "mainEntity": { "@id": "https://eshpolatovm.com/#person" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Language">
+        EN / <a href="uz/" hreflang="uz" lang="uz">UZ</a>
+      </nav>
+      <div class="intro">
+        <img
+          class="photo"
+          src="/miraziz-eshpolatov.jpg?v=2"
+          alt="Photo of Miraziz Eshpolatov"
+          width="400"
+          height="400"
+          decoding="async"
+        />
+        <h1>Miraziz Eshpolatov</h1>
+      </div>
+      <p>
+        I'm a developer from Uzbekistan. I found the low-level path and got into
+        it seriously. I'm learning how programs work deep inside the kernel and
+        the hardware: starting from C on Linux without libc, I'll keep going
+        through assembly, operating systems, computer architecture and chip
+        design, down to 0 and 1.
+      </p>
+      <p>
+        <a href="mailto:eshpolatovmiraziz@gmail.com">Email</a> ·
+        <a href="https://t.me/EshpolatovM">Telegram</a> ·
+        <a href="https://github.com/EshpolatovM">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/miraziz-eshpolatov-076575452"
+          >LinkedIn</a
+        >
+        · <a href="https://www.youtube.com/@eshpolatovm">YouTube</a>
+      </p>
+    </header>
 
-<header>
-<nav aria-label="Language">EN / <a href="uz/" hreflang="uz" lang="uz">UZ</a></nav>
-<div class="intro">
-<img class="photo" src="/miraziz-eshpolatov.jpg?v=2" alt="Photo of Miraziz Eshpolatov" width="400" height="400" decoding="async">
-<h1>Miraziz Eshpolatov</h1>
-</div>
-<p>I'm a developer from Uzbekistan. I found the low-level path and got into it seriously. I'm learning how programs work deep inside the kernel and the hardware: starting from C on Linux without libc, I'll keep going through assembly, operating systems, computer architecture and chip design, down to 0 and 1.</p>
-<p><a href="mailto:eshpolatovmiraziz@gmail.com">Email</a> · <a href="https://t.me/EshpolatovM">Telegram</a> · <a href="https://github.com/EshpolatovM">GitHub</a> · <a href="https://www.linkedin.com/in/miraziz-eshpolatov-076575452">LinkedIn</a> · <a href="https://www.youtube.com/@eshpolatovm">YouTube</a></p>
-</header>
+    <main>
+      <section>
+        <h2>Projects</h2>
+        <p>There are no projects right now. Projects will be added soon.</p>
 
-<main>
+        <h3>Lab notes</h3>
+        <ul class="notes">
+          <li>
+            <time datetime="2026-12-10">2026-12-10</time>
+            <a href="lab/write/">Printing text without libc</a>
+          </li>
+          <li>
+            <time datetime="2026-12-07">2026-12-07</time>
+            <a href="lab/exit/">Smallest program without libc</a>
+          </li>
+        </ul>
+      </section>
 
-<section>
-<h2>Projects</h2>
-<p>There are no projects right now. Projects will be added soon.</p>
+      <section>
+        <h2>Now</h2>
+        <p class="meta">Updated November 2026</p>
+        <p>
+          Making small programs in C on Linux without libc. I wrote the _start
+          and syscall wrappers myself too. Next come assembly, operating
+          systems, computer architecture, chip design and the 0s and 1s.
+        </p>
+      </section>
 
-<h3>Lab notes</h3>
-<ul class="notes">
-<li><time datetime="2026-12-10">2026-12-10</time> <a href="lab/write/">Printing text without libc</a></li>
-<li><time datetime="2026-12-07">2026-12-07</time> <a href="lab/exit/">Smallest program without libc</a></li>
-</ul>
-</section>
+      <section>
+        <h2>How I work</h2>
+        <p>
+          I work on NixOS with River (a tiling window manager). I can work fully
+          from the keyboard and don't need a mouse or touchpad. The terminal,
+          the editor (Neovim), tmux and git are all done with keys. My hands can
+          do any task without leaving the keyboard, and I get distracted less.
+        </p>
+        <p>
+          On bigger projects I mostly use a JetBrains IDE, and there too I
+          usually use Vim through IdeaVim.
+        </p>
+        <p>
+          My whole setup is public in my
+          <a href="https://github.com/EshpolatovM/dotfiles">dotfiles</a> repo:
+          the NixOS, River and Neovim configs, tmux, zsh and my own small
+          scripts.
+        </p>
+      </section>
 
-<section>
-<h2>Now</h2>
-<p class="meta">Updated November 2026</p>
-<p>Making small programs in C on Linux without libc. I wrote the _start and syscall wrappers myself too. Next come assembly, operating systems, computer architecture, chip design and the 0s and 1s.</p>
-</section>
+      <section>
+        <h2>YouTube</h2>
+        <p>
+          I'm starting a
+          <a href="https://www.youtube.com/@eshpolatovm">YouTube channel</a> in
+          Uzbek. It'll be about the harder topics in programming, the heavy ones
+          most kids in Uzbekistan can't find in Uzbek right now, and the
+          interesting insides of a laptop. I want to make content on this. I
+          think I can introduce people in Uzbekistan to low level.
+        </p>
+      </section>
 
-<section>
-<h2>How I work</h2>
-<p>I work on Linux in Sway (a tiling window manager). I can work fully from the keyboard and don't need a mouse or touchpad. The terminal, the editor (Neovim), tmux and git are all done with keys. My hands can do any task without leaving the keyboard, and I get distracted less.</p>
-<p>On bigger projects I mostly use a JetBrains IDE, and there too I usually use Vim through IdeaVim.</p>
-<p>My whole setup is public in my <a href="https://github.com/EshpolatovM/dotfiles">dotfiles</a> repo: the Sway and Neovim configs, tmux, zsh and my own small scripts.</p>
-</section>
+      <section>
+        <h2>Experience</h2>
 
-<section>
-<h2>YouTube</h2>
-<p>I'm starting a <a href="https://www.youtube.com/@eshpolatovm">YouTube channel</a> in Uzbek. It'll be about the harder topics in programming, the heavy ones most kids in Uzbekistan can't find in Uzbek right now, and the interesting insides of a laptop. I want to make content on this. I think I can introduce people in Uzbekistan to low level.</p>
-</section>
+        <h3>NAVI Global</h3>
+        <p class="meta">Intern</p>
+        <p>Tested the platform (QA).</p>
 
-<section>
-<h2>Experience</h2>
-
-<h3>NAVI Global</h3>
-<p class="meta">Intern</p>
-<p>Tested the platform (QA).</p>
-
-<h3>MARS IT School</h3>
-<p class="meta">Intern · December 2025 – September 2026</p>
-<p>Tutored kids.</p>
-</section>
-
-</main>
-
-</body>
+        <h3>MARS IT School</h3>
+        <p class="meta">Intern · December 2025 – September 2026</p>
+        <p>Tutored kids.</p>
+      </section>
+    </main>
+  </body>
 </html>
