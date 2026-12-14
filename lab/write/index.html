@@ -93,7 +93,8 @@
     syscall1(<span class="mi">60</span>, code);
 }
 
-<span class="kt">void</span> <span class="nf">_start</span>(<span class="kt">void</span>)
+__attribute__((force_align_arg_pointer))
+<span class="kt">void</span> _start(<span class="kt">void</span>)
 {
     <span class="kt">char</span> msg[] = <span class="s">"Salom, kernel!</span><span class="se">\n</span><span class="s">"</span>;      <span class="c1">// 16 bayt: 15 ta harf + &#39;\0&#39;</span>
 
